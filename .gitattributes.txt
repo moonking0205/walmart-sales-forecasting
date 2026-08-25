@@ -1,0 +1,8 @@
+# Force these file types to be treated as binary — prevents Git/Windows
+# line-ending conversion (CRLF/LF) from corrupting them.
+*.pkl binary
+*.pkl -text -diff
+*.png binary
+*.pdf binary
+*.docx binary
+*.zip binary
