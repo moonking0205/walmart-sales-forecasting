@@ -1,0 +1,71 @@
+{
+  "best_model": "XGBoost",
+  "feature_columns": [
+    "Store",
+    "Holiday_Flag",
+    "Temperature",
+    "Fuel_Price",
+    "CPI",
+    "Unemployment",
+    "Year",
+    "Month",
+    "Week",
+    "Day",
+    "Quarter",
+    "Week_sin",
+    "Week_cos",
+    "Sales_Lag1",
+    "Sales_Lag2",
+    "Sales_RollMean4",
+    "Sales_RollStd4",
+    "Store_Avg_Sales"
+  ],
+  "target_column": "Weekly_Sales",
+  "test_metrics": {
+    "RMSE": 51264.97117638694,
+    "MAE": 35952.91341666667,
+    "R2": 0.9906553224108612,
+    "MAPE": 3.7353534620864632
+  },
+  "all_model_results": {
+    "Linear Regression": {
+      "RMSE": 81147.19370383174,
+      "MAE": 59777.11853470195,
+      "R2": 0.9765863081928712,
+      "MAPE": 6.489011157076302
+    },
+    "Ridge Regression": {
+      "RMSE": 73299.55788682988,
+      "MAE": 53086.80988365722,
+      "R2": 0.9808959433547958,
+      "MAPE": 5.691001625482304
+    },
+    "Random Forest": {
+      "RMSE": 52529.93861941378,
+      "MAE": 35858.41998136108,
+      "R2": 0.990188471413769,
+      "MAPE": 3.559055225257342
+    },
+    "Gradient Boosting": {
+      "RMSE": 61140.61548121881,
+      "MAE": 42157.77858020974,
+      "R2": 0.9867082397389377,
+      "MAPE": 4.231516367582922
+    },
+    "XGBoost": {
+      "RMSE": 51264.97117638694,
+      "MAE": 35952.91341666667,
+      "R2": 0.9906553224108612,
+      "MAPE": 3.7353534620864632
+    }
+  },
+  "holiday_sales_lift_pct": 7.839713033050179,
+  "n_stores": 45,
+  "train_rows": 5355,
+  "test_rows": 900,
+  "date_range": [
+    "2010-03-05",
+    "2012-10-26"
+  ],
+  "cutoff_date": "2012-06-08"
+}
