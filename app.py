@@ -14,6 +14,7 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 import matplotlib.pyplot as plt
+import xgboost as xgb
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 PALETTE = ["#0071CE", "#FFC220", "#004C91", "#76B900", "#E31837"]
@@ -25,7 +26,9 @@ st.set_page_config(page_title="Walmart Sales Forecasting", page_icon="🛒", lay
 # ---------------------------------------------------------------------------
 @st.cache_resource
 def load_model():
-    return joblib.load(os.path.join(BASE, "models", "best_model_xgboost.pkl"))
+    model = xgb.XGBRegressor()
+    model.load_model(os.path.join(BASE, "models", "best_model_xgboost.json"))
+    return model
 
 @st.cache_resource
 def load_metadata():
