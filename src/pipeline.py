@@ -134,8 +134,10 @@ df["Week_cos"] = np.cos(2 * np.pi * df["Week"] / 52)
 df = df.sort_values(["Store", "Date"])
 df["Sales_Lag1"] = df.groupby("Store")["Weekly_Sales"].shift(1)
 df["Sales_Lag2"] = df.groupby("Store")["Weekly_Sales"].shift(2)
-df["Sales_RollMean4"] = df.groupby("Store")["Weekly_Sales"].shift(1).rolling(4).mean().reset_index(0, drop=True)
-df["Sales_RollStd4"] = df.groupby("Store")["Weekly_Sales"].shift(1).rolling(4).std().reset_index(0, drop=True)
+# Rolling stats are computed per store so windows never span two stores
+_prev = df.groupby("Store")["Weekly_Sales"].shift(1)
+df["Sales_RollMean4"] = _prev.groupby(df["Store"]).transform(lambda x: x.rolling(4).mean())
+df["Sales_RollStd4"] = _prev.groupby(df["Store"]).transform(lambda x: x.rolling(4).std())
 
 # Store-level average sales (encodes store "size"/tier without leaking target row itself)
 store_mean_map = df.groupby("Store")["Weekly_Sales"].transform("mean")
@@ -234,6 +236,20 @@ xgb.fit(X_train, y_train)
 pred = xgb.predict(X_test)
 evaluate("XGBoost", y_test, pred)
 predictions["XGBoost"] = pred
+
+# 5.6 Naive baselines (no model): how much do the ML models actually add?
+baseline_rows = {}
+for label, col in [("Naive: last week's sales", "Sales_Lag1"),
+                   ("Naive: 4-week rolling mean", "Sales_RollMean4")]:
+    b = test_df[col]
+    baseline_rows[label] = {
+        "RMSE": np.sqrt(mean_squared_error(y_test, b)),
+        "MAE": mean_absolute_error(y_test, b),
+        "R2": r2_score(y_test, b),
+        "MAPE": np.mean(np.abs((y_test - b) / y_test)) * 100,
+    }
+    print(f"{label:28s} | RMSE: {baseline_rows[label]['RMSE']:,.0f} | MAE: {baseline_rows[label]['MAE']:,.0f} | R2: {baseline_rows[label]['R2']:.4f} | MAPE: {baseline_rows[label]['MAPE']:.2f}%")
+pd.DataFrame(baseline_rows).T.to_csv(f"{OUT}/baseline_comparison.csv")
 
 # ---------------------------------------------------------------------------
 # 6. MODEL COMPARISON
