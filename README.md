@@ -1,5 +1,7 @@
 # Walmart Weekly Sales Forecasting
 
+**Live demo:** [https://walmart-sales-forecasting-n7ucozwak6s6z4ra6jpvxn.streamlit.app/](https://walmart-sales-forecasting-n7ucozwak6s6z4ra6jpvxn.streamlit.app/)
+
 End-to-end machine learning project predicting weekly sales for 45 Walmart stores using historical sales, holiday indicators, and macroeconomic factors.
 
 ## Results
